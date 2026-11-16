@@ -133,11 +133,11 @@ make install DESTDIR=/tmp/stage PREFIX=/usr
 
 ### Gentoo
 
-The repository includes a live ebuild. Its optional `mpd` USE flag pulls in `mpc`.
+A live ebuild is provided by the [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository. Its optional `mpd` USE flag pulls in `mpc`.
 
 ```sh
-sudo eselect repository add dockapps git https://github.com/Reedman27/dockapps-collection.git
-sudo emaint sync -r dockapps
+sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo emaint sync -r reedman
 echo "x11-plugins/wmmedia **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 sudo emerge --ask x11-plugins/wmmedia
 ```

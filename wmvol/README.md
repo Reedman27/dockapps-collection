@@ -92,7 +92,7 @@ sudo emerge --ask media-video/pipewire media-video/wireplumber \
     media-libs/libpulse media-sound/pavucontrol
 ```
 
-If your Portage tree uses `sys-devel/make` rather than `dev-build/make`, use the package name available in your tree. You can also install wmvol through this repository's Gentoo overlay; see the [collection README](../README.md#gentoo-overlay).
+If your Portage tree uses `sys-devel/make` rather than `dev-build/make`, use the package name available in your tree. You can also install wmvol through the [reedman overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay); see the [collection README](../README.md#gentoo-overlay).
 </details>
 
 <details>
@@ -137,11 +137,11 @@ For uninstalling, use the same `PREFIX` that was used during installation. `DEST
 
 ### Gentoo
 
-The repository includes a live ebuild:
+A live ebuild is provided by the [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository:
 
 ```sh
-sudo eselect repository add dockapps git https://github.com/Reedman27/dockapps-collection.git
-sudo emaint sync -r dockapps
+sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo emaint sync -r reedman
 echo "x11-plugins/wmvol **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 sudo emerge --ask x11-plugins/wmvol
 ```
@@ -270,7 +270,7 @@ Independent code review and testing are welcome.
 
 ## Packaging and contributing
 
-wmvol currently builds from source, and Gentoo users can install it through the repository overlay. Packages for other distributions are welcome, including AUR, XBPS, NixOS, Debian, and Fedora RPMs.
+wmvol currently builds from source, and Gentoo users can install it through the reedman overlay. Packages for other distributions are welcome, including AUR, XBPS, NixOS, Debian, and Fedora RPMs.
 
 Please report bugs, compatibility issues, and packaging work through the [GitHub issue tracker](https://github.com/Reedman27/dockapps-collection/issues). Include your distribution, Window Maker version, PipeWire and WirePlumber versions, reproduction steps, and relevant terminal output.
 

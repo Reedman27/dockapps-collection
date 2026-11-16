@@ -46,12 +46,12 @@ After installing the relevant dependencies, install with:
 sudo make install
 The default installation prefix is /usr/local. Both Makefiles support PREFIX and DESTDIR; see the individual README for details. Use doas instead of sudo where appropriate.
 Gentoo overlay
-This repository includes a Gentoo overlay with live (-9999) ebuilds for both applications.
+The live (-9999) ebuilds for both applications are in the separate [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository, not in this one. They build from this repository.
 
-Install the repository management tools and add the overlay:
+Install the repository management tools and add the reedman overlay:
 sudo emerge --ask --noreplace app-eselect/eselect-repository dev-vcs/git
-sudo eselect repository add dockapps git https://github.com/Reedman27/dockapps-collection.git
-sudo emaint sync -r dockapps
+sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo emaint sync -r reedman
 The live ebuilds do not have stable keywords, so accept them locally:
 echo "x11-plugins/wmvol **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 echo "x11-plugins/wmmedia **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
@@ -60,7 +60,7 @@ sudo emerge --ask x11-plugins/wmvol x11-plugins/wmmedia
 wmmedia has an optional mpd USE flag that adds the mpc dependency:
 echo "x11-plugins/wmmedia mpd" | sudo tee -a /etc/portage/package.use/dockapps
 To update the overlay and rebuild installed live ebuilds after new commits:
-sudo emaint sync -r dockapps
+sudo emaint sync -r reedman
 sudo emerge --ask @live-rebuild
 See each application's README for its complete dependency and configuration information.
 Window Maker setup
@@ -82,9 +82,6 @@ Repository layout
 dockapps-collection/
 ├── README.md
 ├── LICENSE
-├── metadata/                 Gentoo repository metadata
-├── profiles/                 Gentoo repository profiles
-├── x11-plugins/              Gentoo ebuilds
 ├── wmvol/
 │   ├── README.md
 │   ├── LICENSE

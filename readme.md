@@ -1,118 +1,100 @@
-dockapps-collection
-Small, themeable dockapps for Window Maker, written in plain C.
+# dockapps-collection
 
-The collection currently includes wmvol, a PipeWire volume controller, and wmmedia, a media player controller for MPRIS and MPD. Both use the same 64×64 LCD-inspired design, with shaped windows that let Window Maker's dock texture show through.
-[!IMPORTANT]
-AI-written software. Both applications were written by Claude (Anthropic) from human requirements and feedback. This includes their C source, tests, documentation, and man pages. Automated tests and selected real-world checks have been performed, but neither application has received a complete independent human code review. Each application README documents its test coverage and known gaps. Independent review, testing, and bug reports are welcome.
+Small, themeable dockapps for [Window Maker](https://www.windowmaker.org/), written in plain C with Xlib. No toolkit, no background daemon.
 
-Applications
-Application	Purpose	Runtime requirements	Platform
-wmvol	PipeWire volume control with a popup mixer for output and input devices.	PipeWire, WirePlumber (wpctl)	Linux
-wmmedia	Playback controls, track information, volume, and seeking.	playerctl for MPRIS, or mpc for MPD	POSIX C; tested on Linux
+| | |
+|---|---|
+| <img src="wmvol/docs/screenshot.png" alt="wmvol" width="260"> | <img src="wmmedia/docs/screenshot.png" alt="wmmedia" width="260"> |
+| **wmvol**: PipeWire volume and device mixer | **wmmedia**: media player controls |
 
+Both use the same 64×64 LCD-style tile. The window is shaped, so your dock texture shows through around the panels.
 
-Shared design
-- Made for Window Maker. Shaped 64×64 tiles leave the surrounding dock texture visible.
-- Consistent appearance. Both applications use bevelled LCD panels and teal digits, with matching typography and visual states.
-- Theme-aware options. Use the default accent or specify a fixed colour; wmmedia can also derive its accent from the Window Maker theme.
-- Small and focused. Plain C and Xlib, without a widget toolkit or background daemon.
-- Responsive event loops. Both applications use poll() and short-lived subprocesses rather than waiting indefinitely for external commands.
-- Independently buildable. Each application has its own source, Makefile, README, man page, tests, and license.
-wmvol
-<details>
-<summary><strong>PipeWire volume control</strong></summary>A 64×64 volume tile with a popup mixer for output and input devices. Adjust volume, toggle mute, and select default devices without launching a full desktop settings application.
+> [!IMPORTANT]
+> **AI-written software.** Both apps were written by Claude (Anthropic) from human requirements and feedback, including the C source, tests, docs and man pages. They have automated tests and some real-world testing, but no complete independent human code review. Each app's README lists what has and hasn't been tested. Reviews and bug reports are welcome.
 
-Controls: scroll to adjust output volume, middle-click to mute, right-click to cycle output devices, and Ctrl + right-click to launch the full mixer. The popup provides sliders, mute controls, and device selection.
+## The apps
 
-Runtime: PipeWire, WirePlumber, and wpctl. pactl is optional and enables event-driven updates; without it, wmvol polls for changes.
+| App | What it does | Needs at runtime | Platform |
+|---|---|---|---|
+| [**wmvol**](wmvol/README.md) | Output and input volume, mute, default-device selection, popup mixer | PipeWire, WirePlumber (`wpctl`) | Linux |
+| [**wmmedia**](wmmedia/README.md) | Previous, play/pause, next, track info, time, seeking, volume | `playerctl` (MPRIS) or `mpc` (MPD) | POSIX; tested on Linux |
 
-[Read the wmvol README](wmvol/README.md).
-</details>wmmedia
-<details>
-<summary><strong>Media playback control</strong></summary>A 64×64 media tile with previous, play/pause, and next controls; scrolling title and artist text; elapsed or remaining time; and a progress bar that supports seeking.
+**wmvol controls:** scroll for volume, middle-click to mute, right-click to cycle output devices, Ctrl + right-click for the full mixer.
 
-It supports MPRIS players through playerctl (including Spotify, mpv, VLC, and browsers that expose MPRIS) or MPD through mpc.
+**wmmedia controls:** click the keys for previous, play/pause and next, click or drag the bar to seek, scroll for volume, middle-click to stop. It works with Spotify, mpv, VLC and browsers through `playerctl`, or with MPD through `mpc`.
 
-[Read the wmmedia README](wmmedia/README.md).
-</details>Build from source
-Each application builds separately. Start with the application directory you want:
+## Build and install
+
+Each app builds on its own. Install its dependencies first (the per-app README has the package names for each distro), then:
+
+```sh
 git clone https://github.com/Reedman27/dockapps-collection.git
-cd dockapps-collection/wmvol
+cd dockapps-collection/wmvol      # or wmmedia
 make
-./wmvol -w
-Use ./wmmedia -w when building wmmedia. The -w option opens a normal preview window; it is not the docked mode.
+./wmvol -w                        # -w opens a normal preview window instead of docking
+sudo make install                 # installs to /usr/local; supports PREFIX and DESTDIR
+```
 
-After installing the relevant dependencies, install with:
-sudo make install
-The default installation prefix is /usr/local. Both Makefiles support PREFIX and DESTDIR; see the individual README for details. Use doas instead of sudo where appropriate.
-Gentoo overlay
-The live (-9999) ebuilds for both applications are in the separate [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository, not in this one. They build from this repository.
+Use `doas` instead of `sudo` if that's what you have.
 
-Install the repository management tools and add the reedman overlay:
+## Gentoo
+
+The ebuilds are in a separate overlay, [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay). They are live (`-9999`) ebuilds that build from this repository.
+
+```sh
 sudo emerge --ask --noreplace app-eselect/eselect-repository dev-vcs/git
 sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
 sudo emaint sync -r reedman
-The live ebuilds do not have stable keywords, so accept them locally:
-echo "x11-plugins/wmvol **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
+
+echo "x11-plugins/wmvol **"   | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 echo "x11-plugins/wmmedia **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
-Then install either or both:
 sudo emerge --ask x11-plugins/wmvol x11-plugins/wmmedia
-wmmedia has an optional mpd USE flag that adds the mpc dependency:
-echo "x11-plugins/wmmedia mpd" | sudo tee -a /etc/portage/package.use/dockapps
-To update the overlay and rebuild installed live ebuilds after new commits:
-sudo emaint sync -r reedman
-sudo emerge --ask @live-rebuild
-See each application's README for its complete dependency and configuration information.
-Window Maker setup
-Start the application without -w, then move its tile into the dock using your Window Maker modifier (Alt by default) while dragging.
+```
 
-Once it is docked, use the tile's menu to enable Start when Window Maker is started. Alternatively, add the application command to:
-~/GNUstep/Library/WindowMaker/autostart
-Use one startup method per application. Enabling both can start duplicate instances.
-Tests
-Run tests from the relevant application directory:
-cd wmvol
-make test
-make asan
-cd wmmedia
-make test
-make asan
-The test suites include unit tests and Xvfb-based integration tests. Their additional dependencies differ; consult each README for the exact requirements and coverage. Passing automated tests does not guarantee compatibility with every audio setup, player, Window Maker theme, display configuration, or operating system.
-Repository layout
+For MPD support in wmmedia: `echo "x11-plugins/wmmedia mpd" | sudo tee -a /etc/portage/package.use/dockapps`
+
+To pick up new commits: `sudo emaint sync -r reedman && sudo emerge --ask @live-rebuild`
+
+## Add it to the Window Maker dock
+
+1. Start the app without `-w`.
+2. Hold your Window Maker modifier (Alt by default) and drag the tile into the dock.
+3. Open the tile's menu and enable **Start when Window Maker is started**.
+
+Or add the command to `~/GNUstep/Library/WindowMaker/autostart` instead. Use one method per app, because enabling both starts it twice.
+
+## Tests
+
+```sh
+cd wmvol && make test && make asan
+cd ../wmmedia && make test && make asan
+```
+
+The suites include unit tests and Xvfb-based integration tests, and the dependencies differ per app (see each README). Passing them doesn't guarantee that every audio setup, player, theme, display layout or OS works.
+
+## Layout
+
+```
 dockapps-collection/
-├── README.md
+├── readme.md
 ├── LICENSE
-├── wmvol/
-│   ├── README.md
-│   ├── LICENSE
-│   ├── CHANGELOG.md
-│   ├── Makefile
-│   ├── wmvol.c
-│   ├── wmvol.1
-│   ├── docs/
-│   └── tests/
-└── wmmedia/
-    ├── README.md
-    ├── LICENSE
-    ├── CHANGELOG.md
-    ├── Makefile
-    ├── wmmedia.c
-    ├── wmmedia.1
-    ├── docs/
-    ├── tests/
-    └── objc/                 Original Objective-C implementation
-Each application is self-contained and can be copied, built, and packaged independently.
-Reporting issues and contributing
-Bug reports, compatibility reports, code reviews, and pull requests are welcome through the issue tracker.
+├── wmvol/        README, Makefile, wmvol.c, man page, docs/, tests/
+└── wmmedia/      README, Makefile, wmmedia.c, man page, docs/, tests/, objc/ (original Objective-C version)
+```
 
-For a useful report, include:
-- Distribution and version
-- Window Maker version
-- The application and its version
-- Relevant runtime dependency versions (wpctl, PipeWire, WirePlumber, playerctl, or MPD/`mpc`)
-- Steps to reproduce and terminal output
-Reports from real desktops, different themes, multi-monitor systems, and non-Linux platforms are particularly useful.
+Each app is self-contained, so you can copy, build and package it separately.
 
-Packages for other distributions are welcome, including XBPS, AUR, Nix, Debian, and RPM-based packaging.
-License
-The collection is released under the MIT License. Each application also includes its own license file so it can be distributed independently.
+## Reporting issues
+
+Bug reports, compatibility reports, reviews and pull requests are welcome. Please include:
+
+- Distro and version, and your Window Maker version
+- The app and its version
+- Versions of the runtime pieces involved (`wpctl`, PipeWire, WirePlumber, `playerctl`, or MPD and `mpc`)
+- Steps to reproduce and any terminal output
+
+Reports from real desktops, other themes, multi-monitor setups and non-Linux systems are especially useful. Packages for other distros (XBPS, AUR, Nix, Debian, RPM) are welcome too.
+
+## License
+
+MIT. Each app also carries its own license file so it can be distributed alone.

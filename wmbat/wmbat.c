@@ -13,7 +13,7 @@
  *   | AC          2 BAT|     mains online?, battery count (only if > 1)
  *   +------------------+
  *
- * Colour by level:   40-100 %  blue    19 % and below  red
+ * Colour by level:   40-100 %  teal    19 % and below  red
  *                    20-39 %   amber   no / unreadable battery: "--" in amber
  *
  * The data comes straight from the kernel: one directory per power supply
@@ -42,7 +42,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define VERSION "1.0.0"
+#define VERSION "1.1.0"
 #define TILE 64
 #define POWER_SUPPLY_DIR "/sys/class/power_supply"
 #define MAX_BAT 16              /* more than any real machine; beyond it we show "no data" */
@@ -97,14 +97,14 @@ static int reading_eq(const Reading *a, const Reading *b)
            a->nbat == b->nbat && a->ac == b->ac;
 }
 
-/* The one place that decides the colour.  Boundaries: 40 blue, 39 amber,
+/* The one place that decides the colour.  Boundaries: 40 teal, 39 amber,
  * 20 amber, 19 red.  The percentage is already rounded and clamped, so the
  * number on the tile and the colour can never disagree. */
-typedef enum { LV_BLUE, LV_AMBER, LV_RED } Level;
+typedef enum { LV_TEAL, LV_AMBER, LV_RED } Level;
 
 static Level level_for(int pct)
 {
-    if (pct >= 40) return LV_BLUE;
+    if (pct >= 40) return LV_TEAL;
     if (pct >= 20) return LV_AMBER;
     return LV_RED;
 }
@@ -326,16 +326,16 @@ static int text_w(const char *t, int s) { int n = (int)strlen(t); return n ? n *
 /* them is shaped away, so Window Maker's own dock-tile texture frames  */
 /* the display and follows whatever theme is active.                    */
 /* ------------------------------------------------------------------ */
-enum { C_TILE, C_DK, C_LT, C_LCD, C_BLUE, C_BDIM, C_AMBER, C_ADIM, C_RED, C_RDIM, C_N };
+enum { C_TILE, C_DK, C_LT, C_LCD, C_TEAL, C_TDIM, C_AMBER, C_ADIM, C_RED, C_RDIM, C_N };
 static const unsigned tile_rgb[C_N] = {
     0xa6a6b6 /* only visible with -w / -D */, 0x202020, 0x606060, 0x000000,
-    0x3c9cff, 0x1e4e7f,         /* blue and its dim shade: (c >> 1) & 0x7f7f7f, as wmvol does for teal */
+    0x20b2aa, 0x105955,         /* wmvol's teal digits and its dim shade, (c >> 1) & 0x7f7f7f */
     0xffb52e, 0x5a3f0f,         /* amber, wmvol's */
     0xff4a3a, 0x7f251d };       /* red, wmvol's, and its dim shade */
 static const int boxes[3][4] = { { 4, 4, 22, 13 }, { 28, 4, 32, 13 }, { 4, 20, 56, 40 } };
 
-static int level_bright(Level l) { return l == LV_BLUE ? C_BLUE : l == LV_AMBER ? C_AMBER : C_RED; }
-static int level_dim(Level l) { return l == LV_BLUE ? C_BDIM : l == LV_AMBER ? C_ADIM : C_RDIM; }
+static int level_bright(Level l) { return l == LV_TEAL ? C_TEAL : l == LV_AMBER ? C_AMBER : C_RED; }
+static int level_dim(Level l) { return l == LV_TEAL ? C_TDIM : l == LV_AMBER ? C_ADIM : C_RDIM; }
 
 typedef struct {
     Display *dpy; Colormap cmap; GC gc; Pixmap pm;
@@ -688,7 +688,7 @@ static void usage(const char *p)
            "  -p DIR         power-supply directory (default " POWER_SUPPLY_DIR ")\n"
            "  -D PREFIX      debug: write PREFIX-tile.ppm after the first read and exit\n"
            "  -h, -v         help / version\n\n"
-           "tile:  40-100 %%  blue     20-39 %%  amber     0-19 %%  red\n"
+           "tile:  40-100 %%  teal     20-39 %%  amber     0-19 %%  red\n"
            "       \"--\" in amber: no battery, or its data cannot be read\n", VERSION, p);
 }
 

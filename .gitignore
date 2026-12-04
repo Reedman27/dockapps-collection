@@ -1,0 +1,7 @@
+# Build outputs (each app's `make clean` removes these). Anchored, so sources like wmbat/wmbat.c are never matched.
+/wmbat/wmbat
+/wmvol/wmvol
+/wmmedia/wmmedia
+/wmmedia/objc/wmmedia
+/*/tests/parse_test
+/wmmedia/objc/tests/parse_test

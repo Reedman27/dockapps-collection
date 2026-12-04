@@ -1,0 +1,68 @@
+.TH WMBAT 1 "2026" "wmbat 1.0.0" "User Commands"
+.SH NAME
+wmbat \- Window Maker dockapp showing the battery level
+.SH SYNOPSIS
+.B wmbat
+[\fB\-display\fR \fIDPY\fR] [\fB\-w\fR] [\fB\-i\fR \fISECONDS\fR] [\fB\-p\fR \fIDIR\fR] [\fB\-D\fR \fIPREFIX\fR]
+.SH DESCRIPTION
+A 64x64 dock tile in the style of wmvol and wmmedia: three black bevelled LCD boxes showing a
+battery icon with a charge arrow, a status word, the battery percentage, a ten-segment bar and a
+small line saying whether mains power is connected. Window Maker's own dock-tile texture shows
+around the boxes.
+.PP
+The percentage is read from \fB/sys/class/power_supply\fR. The colour shows the level:
+.TS
+l l l.
+40\-100 %	blue	normal
+20\-39 %	amber	low
+0\-19 %	red	critical
+.TE
+.PP
+The status word is one of CHARGE, DISCHG, FULL, NOT CHG or UNKNOWN. If there is no battery the tile
+says NO BAT, and if a battery exists but cannot be read the tile says NO DATA; in both cases the
+number is replaced by an amber "\-\-". wmbat never shows a number it could not read.
+.SH OPTIONS
+.TP
+.BI \-display " DPY"
+X display to use.
+.TP
+.B \-w
+Run in a normal window instead of docking (preview only).
+.TP
+.BI \-i " SECONDS"
+Seconds between reads, 1\-300 (default 5).
+.TP
+.BI \-p " DIR"
+Power-supply directory (default \fB/sys/class/power_supply\fR). Meant for testing with a fake tree.
+.TP
+.BI \-D " PREFIX"
+Debug: write PREFIX\-tile.ppm after the first read and exit.
+.TP
+.B \-h, \-v
+Help, version.
+.SH BATTERY DETECTION
+Every entry of the power-supply directory is examined. Entries whose \fBtype\fR is \fBBattery\fR are
+batteries, whatever their name (BAT0, BAT1, CMB0, ...). A battery with \fBscope\fR \fBDevice\fR
+(wireless mouse, phone) or \fBpresent\fR 0 is ignored. \fBMains\fR and \fBUSB\fR supplies that are
+\fBonline\fR light the "AC" mark.
+.PP
+With several batteries the total is sum(energy_now) / sum(energy_full); if that is not available for
+all of them, the same with charge_now and charge_full; if that is not available either, the plain
+average of the \fBcapacity\fR values (which ignores the batteries' sizes). If any battery cannot be
+read the tile shows NO DATA instead of a partial total.
+.PP
+The percentage is rounded to the nearest integer and the colour is chosen from that integer.
+.SH EXIT STATUS
+0 on normal exit (SIGINT, SIGTERM, or closing the window with \fB\-w\fR), 1 on a bad option or if the
+display cannot be opened.
+.SH DIAGNOSTICS
+One line on standard error when the situation changes (no battery found, data unreadable, data
+available again), never one per read.
+.SH FILES
+.TP
+.B /sys/class/power_supply/*
+The kernel's battery interface.
+.SH SEE ALSO
+\fBwmvol\fR(1), \fBwmmedia\fR(1), \fBwmaker\fR(1)
+.SH AUTHORS
+Written with AI assistance (Claude, Anthropic) for the dockapps-collection project. MIT licence.

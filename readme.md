@@ -4,13 +4,14 @@ Small, themeable dockapps for [Window Maker](https://www.windowmaker.org/), writ
 
 | | |
 |---|---|
-| <img src="wmvol/docs/screenshot.png" alt="wmvol" width="260"> | <img src="wmmedia/docs/screenshot.png" alt="wmmedia" width="260"> |
-| **wmvol**: PipeWire volume and device mixer | **wmmedia**: media player controls |
+| <img src="wmvol/docs/screenshot.png" alt="wmvol" width="200"> | <img src="wmmedia/docs/screenshot.png" alt="wmmedia" width="200"> | <img src="wmbat/docs/tile-8x.png" alt="wmbat" width="200"> |
+|---|---|---|
+| **wmvol**: PipeWire volume and device mixer | **wmmedia**: media player controls | **wmbat**: battery level |
 
-Both use the same 64×64 LCD-style tile. The window is shaped, so your dock texture shows through around the panels.
+All three use the same 64×64 LCD-style tile. The window is shaped, so your dock texture shows through around the panels.
 
 > [!IMPORTANT]
-> **AI-written software.** Both apps were written by Claude (Anthropic) from human requirements and feedback, including the C source, tests, docs and man pages. They have automated tests and some real-world testing, but no complete independent human code review. Each app's README lists what has and hasn't been tested. Reviews and bug reports are welcome.
+> **AI-written software.** All the apps were written by Claude (Anthropic) from human requirements and feedback, including the C source, tests, docs and man pages. They have automated tests and some real-world testing, but no complete independent human code review. Each app's README lists what has and hasn't been tested. Reviews and bug reports are welcome.
 
 ## The apps
 
@@ -18,10 +19,13 @@ Both use the same 64×64 LCD-style tile. The window is shaped, so your dock text
 |---|---|---|---|
 | [**wmvol**](wmvol/README.md) | Output and input volume, mute, default-device selection, popup mixer | PipeWire, WirePlumber (`wpctl`) | Linux |
 | [**wmmedia**](wmmedia/README.md) | Previous, play/pause, next, track info, time, seeking, volume | `playerctl` (MPRIS) or `mpc` (MPD) | POSIX; tested on Linux |
+| [**wmbat**](wmbat/README.md) | Battery percentage, charging state, colour by level | the kernel's `/sys/class/power_supply` (no extra programs) | Linux |
 
 **wmvol controls:** scroll for volume, middle-click to mute, right-click to cycle output devices, Ctrl + right-click for the full mixer.
 
 **wmmedia controls:** click the keys for previous, play/pause and next, click or drag the bar to seek, scroll for volume, middle-click to stop. It works with Spotify, mpv, VLC and browsers through `playerctl`, or with MPD through `mpc`.
+
+**wmbat:** purely informational, no mouse controls. Blue at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext, and it has been tested with simulated batteries only, not real laptop hardware (see its README).
 
 ## Build and install
 
@@ -29,7 +33,7 @@ Each app builds on its own. Install its dependencies first (the per-app README h
 
 ```sh
 git clone https://github.com/Reedman27/dockapps-collection.git
-cd dockapps-collection/wmvol      # or wmmedia
+cd dockapps-collection/wmvol      # or wmmedia, wmbat
 make
 ./wmvol -w                        # -w opens a normal preview window instead of docking
 sudo make install                 # installs to /usr/local; supports PREFIX and DESTDIR
@@ -68,6 +72,7 @@ Or add the command to `~/GNUstep/Library/WindowMaker/autostart` instead. Use one
 ```sh
 cd wmvol && make test && make asan
 cd ../wmmedia && make test && make asan
+cd ../wmbat && make test && make asan
 ```
 
 The suites include unit tests and Xvfb-based integration tests, and the dependencies differ per app (see each README). Passing them doesn't guarantee that every audio setup, player, theme, display layout or OS works.
@@ -79,7 +84,8 @@ dockapps-collection/
 ├── readme.md
 ├── LICENSE
 ├── wmvol/        README, Makefile, wmvol.c, man page, docs/, tests/
-└── wmmedia/      README, Makefile, wmmedia.c, man page, docs/, tests/, objc/ (original Objective-C version)
+├── wmmedia/      README, Makefile, wmmedia.c, man page, docs/, tests/, objc/ (original Objective-C version)
+└── wmbat/        README, Makefile, wmbat.c, man page, docs/, tests/
 ```
 
 Each app is self-contained, so you can copy, build and package it separately.

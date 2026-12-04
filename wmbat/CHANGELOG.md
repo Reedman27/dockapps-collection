@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- The normal level (40-100 %) is drawn in wmvol's teal (`#20b2aa`, dim `#105955`) instead of blue (`#3c9cff`), so
+  wmvol, wmmedia and wmbat share one palette. Amber and red were already wmvol's. Thresholds and behaviour are
+  unchanged.
+
 ## 1.0.0
 
 First release.

@@ -11,11 +11,11 @@ A battery monitor dockapp for [Window Maker](https://www.windowmaker.org/), in t
 
 | Battery | Colour | Meaning |
 |---|---|---|
-| 40-100 % | blue | normal |
+| 40-100 % | teal | normal |
 | 20-39 % | amber | low |
 | 0-19 % | red | critical |
 
-The boundaries are exact: 100 and 40 are blue, 39 and 20 are amber, 19 and 0 are red.
+The boundaries are exact: 100 and 40 are teal, 39 and 20 are amber, 19 and 0 are red. All three are wmvol's colours (teal `#20b2aa`, amber `#ffb52e`, red `#ff4a3a`), so the three dockapps look alike in the dock.
 
 The tile has three LCD boxes:
 
@@ -106,7 +106,7 @@ What the tests cover, and what they are:
 - **Unit tests** (`tests/parse_test.c`): the colour thresholds for every value 0-100, number and state parsing, multi-battery maths, and scans of fake `power_supply` trees: differently named batteries, two batteries, peripherals, empty bays, no battery, invalid and unreadable data, and random-content fuzzing.
 - **Integration test** (`tests/run.sh`): renders the real binary at 100, 40, 39, 20, 19 and 0 % and checks the pixel colours, the no-data states, command-line errors, then runs a live process and checks updates, battery removal and return, stderr quietness, descriptor count, idle CPU and clean shutdown.
 - Also done by hand: docking next to wmvol and wmmedia in a real Window Maker 0.96.0 under Xvfb, valgrind (no leaks, no open descriptors at exit), and permission-denied reads as an unprivileged user.
-- **Real hardware, one state (2026-12-04):** a Lenovo IdeaPad Slim 3 15AMN8 on Fedora 45 (GCC 16.2.1). Its real `/sys/class/power_supply` has `BAT0` (Li-poly), a `Mains` adapter and a `USB` (UCSI USB-C) supply. With the battery full and the adapter plugged in, `wmbat -w -D PREFIX` showed 100 %, `FULL`, `=`, `AC`, all in blue, with nothing on stderr: the battery was found by `type`, the USB-C entry was not counted as a battery, and the AC flag was set. Charging, discharging and the amber/red levels have **not** been seen on real hardware yet. To check one, unplug the adapter and run `./wmbat -w` for a while.
+- **Real hardware, one state (2026-12-04):** a Lenovo IdeaPad Slim 3 15AMN8 on Fedora 45 (GCC 16.2.1). Its real `/sys/class/power_supply` has `BAT0` (Li-poly), a `Mains` adapter and a `USB` (UCSI USB-C) supply. With the battery full and the adapter plugged in, `wmbat -w -D PREFIX` showed 100 %, `FULL`, `=`, `AC`, all in the normal-level colour (blue in that version, 1.0.0; teal since 1.1.0), with nothing on stderr: the battery was found by `type`, the USB-C entry was not counted as a battery, and the AC flag was set. Charging, discharging and the amber/red levels have **not** been seen on real hardware yet. To check one, unplug the adapter and run `./wmbat -w` for a while.
 
 **All batteries in these tests are simulated**: fake directory trees that follow the kernel's documented file layout. They prove the logic and the rendering. They do **not** prove that your laptop's driver reports what the tree assumes. When the tests were written, the only real `/sys/class/power_supply` available was an empty one (a battery-less container); one laptop has been checked since, in one state (above). Please report anything odd on real hardware, ideally with the output of `grep -r . /sys/class/power_supply/BAT*/` (any battery name).
 

@@ -49,18 +49,18 @@ static Battery energy_bat(long long now, long long full, ChargeState st)
 int main(void)
 {
     /* ---- thresholds: the exact boundaries from the specification ---- */
-    CHECK(level_for(100) == LV_BLUE);
-    CHECK(level_for(40) == LV_BLUE);
+    CHECK(level_for(100) == LV_TEAL);
+    CHECK(level_for(40) == LV_TEAL);
     CHECK(level_for(39) == LV_AMBER);
     CHECK(level_for(20) == LV_AMBER);
     CHECK(level_for(19) == LV_RED);
     CHECK(level_for(0) == LV_RED);
     for (int p = 0; p <= 100; p++) {                /* every value, against an independent statement of the table */
-        Level want = p >= 40 ? LV_BLUE : (p >= 20 && p <= 39) ? LV_AMBER : LV_RED;
+        Level want = p >= 40 ? LV_TEAL : (p >= 20 && p <= 39) ? LV_AMBER : LV_RED;
         CHECK(level_for(p) == want);
     }
-    CHECK(level_bright(LV_BLUE) == C_BLUE && level_bright(LV_AMBER) == C_AMBER && level_bright(LV_RED) == C_RED);
-    CHECK(level_dim(LV_BLUE) == C_BDIM && level_dim(LV_AMBER) == C_ADIM && level_dim(LV_RED) == C_RDIM);
+    CHECK(level_bright(LV_TEAL) == C_TEAL && level_bright(LV_AMBER) == C_AMBER && level_bright(LV_RED) == C_RED);
+    CHECK(level_dim(LV_TEAL) == C_TDIM && level_dim(LV_AMBER) == C_ADIM && level_dim(LV_RED) == C_RDIM);
 
     /* ---- number and state parsing ---- */
     CHECK(parse_number("0") == 0);
@@ -86,7 +86,7 @@ int main(void)
     Battery b1[1];
     b1[0] = energy_bat(50, 100, CS_DISCHARGING); memset(&r, 0, sizeof r); combine(b1, 1, &r);
     CHECK(r.avail == AV_OK && r.pct == 50 && r.state == CS_DISCHARGING && r.nbat == 1);
-    b1[0] = energy_bat(399, 1000, CS_UNKNOWN); combine(b1, 1, &r); CHECK(r.pct == 40);     /* 39.9 -> 40, blue */
+    b1[0] = energy_bat(399, 1000, CS_UNKNOWN); combine(b1, 1, &r); CHECK(r.pct == 40);     /* 39.9 -> 40, teal */
     b1[0] = energy_bat(394, 1000, CS_UNKNOWN); combine(b1, 1, &r); CHECK(r.pct == 39);     /* 39.4 -> 39, amber */
     b1[0] = energy_bat(395, 1000, CS_UNKNOWN); combine(b1, 1, &r); CHECK(r.pct == 40);     /* 39.5 rounds up */
     b1[0] = energy_bat(1000, 1000, CS_FULL); combine(b1, 1, &r); CHECK(r.pct == 100 && r.state == CS_FULL);
@@ -251,7 +251,7 @@ int main(void)
     /* ---- the value on the tile follows the specification end to end ---- */
     {
         int pcts[] = { 100, 40, 39, 20, 19, 0 };
-        Level want[] = { LV_BLUE, LV_BLUE, LV_AMBER, LV_AMBER, LV_RED, LV_RED };
+        Level want[] = { LV_TEAL, LV_TEAL, LV_AMBER, LV_AMBER, LV_RED, LV_RED };
         for (int i = 0; i < 6; i++) {
             char num[8];
             fresh();

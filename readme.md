@@ -25,7 +25,7 @@ All three use the same 64×64 LCD-style tile. The window is shaped, so your dock
 
 **wmmedia controls:** click the keys for previous, play/pause and next, click or drag the bar to seek, scroll for volume, middle-click to stop. It works with Spotify, mpv, VLC and browsers through `playerctl`, or with MPD through `mpc`.
 
-**wmbat:** purely informational, no mouse controls. Blue at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext, and it has been tested with simulated batteries only, not real laptop hardware (see its README).
+**wmbat:** purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext, and it has been tested with simulated batteries only, not real laptop hardware (see its README).
 
 ## Build and install
 

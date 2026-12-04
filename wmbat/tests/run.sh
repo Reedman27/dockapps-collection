@@ -19,7 +19,7 @@ bad()  { echo "FAIL $1"; fails=$((fails+1)); }
 # mkbat DIR NAME CAPACITY STATUS
 mkbat() { mkdir -p "$1/$2"; echo Battery > "$1/$2/type"; echo "$3" > "$1/$2/capacity"; echo "$4" > "$1/$2/status"; }
 
-# colours present in the number row of a dump: prints e.g. "3c9cff"
+# colours present in the number row of a dump: prints e.g. "20b2aa"
 # (rows 24-38 of the big box hold only the digits and the % sign)
 colours() { python3 -I - "$1" <<'EOF'
 import sys
@@ -47,10 +47,10 @@ print(' '.join(sorted(seen)))
 EOF
 }
 
-BLUE=3c9cff; AMBER=ffb52e; RED=ff4a3a
+TEAL=20b2aa; AMBER=ffb52e; RED=ff4a3a
 
 # --- every boundary, through the real binary and the real renderer ---
-for row in "100 $BLUE blue" "40 $BLUE blue" "39 $AMBER amber" "20 $AMBER amber" "19 $RED red" "0 $RED red"; do
+for row in "100 $TEAL teal" "40 $TEAL teal" "39 $AMBER amber" "20 $AMBER amber" "19 $RED red" "0 $RED red"; do
     set -- $row
     rm -rf "$T/ps"; mkbat "$T/ps" BAT0 "$1" Discharging
     ./wmbat -w -p "$T/ps" -D "$T/d" 2>"$T/err" || bad "$1%: wmbat exited with an error"
@@ -95,7 +95,7 @@ kill -0 $PID 2>/dev/null && ok "live: still running" || bad "live: died at start
 shot() { import -window root -crop 64x64+0+0 +repage -depth 8 ppm:- 2>/dev/null > "$T/shot.ppm"; }
 # a screenshot is a plain P6 file too: same analysis
 shot; got=$(colours "$T/shot.ppm")
-[ "$got" = "$BLUE" ] && ok "live: window shows blue at 55%" || bad "live: 55% got '$got'"
+[ "$got" = "$TEAL" ] && ok "live: window shows teal at 55%" || bad "live: 55% got '$got'"
 
 xwininfo -name wmbat 2>/dev/null | grep -q 'Width: 64' && xwininfo -name wmbat | grep -q 'Height: 64' \
     && ok "live: window is 64x64" || bad "live: window size"
@@ -108,7 +108,7 @@ echo 35 > "$T/ps/BAT0/capacity"; sleep 2.2; shot; got=$(colours "$T/shot.ppm")
 echo 15 > "$T/ps/BAT0/capacity"; sleep 2.2; shot; got=$(colours "$T/shot.ppm")
 [ "$got" = "$RED" ] && ok "live: update to 15% turns red" || bad "live: 15% got '$got'"
 echo 100 > "$T/ps/BAT0/capacity"; echo Full > "$T/ps/BAT0/status"; sleep 2.2; shot; got=$(colours "$T/shot.ppm")
-[ "$got" = "$BLUE" ] && ok "live: update to 100% turns blue" || bad "live: 100% got '$got'"
+[ "$got" = "$TEAL" ] && ok "live: update to 100% turns teal" || bad "live: 100% got '$got'"
 
 # the battery disappears and comes back
 rm -rf "$T/ps/BAT0"; sleep 2.2; shot; got=$(colours "$T/shot.ppm")
@@ -117,7 +117,7 @@ kill -0 $PID 2>/dev/null || bad "live: died when the battery vanished"
 rm -rf "$T/ps"
 sleep 2.2; kill -0 $PID 2>/dev/null && ok "live: survives the whole directory vanishing" || bad "live: died when directory vanished"
 mkbat "$T/ps" BAT9 80 Charging; sleep 2.2; shot; got=$(colours "$T/shot.ppm")
-[ "$got" = "$BLUE" ] && ok "live: battery returns (named BAT9) -> blue again" || bad "live: return got '$got'"
+[ "$got" = "$TEAL" ] && ok "live: battery returns (named BAT9) -> teal again" || bad "live: return got '$got'"
 
 # availability changed twice (OK -> none, none -> OK); the directory vanishing is still "none"
 n=$(wc -l < "$T/live.err")

@@ -133,14 +133,16 @@ make install DESTDIR=/tmp/stage PREFIX=/usr
 
 ### Gentoo
 
-A live ebuild is provided by the [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository. Its optional `mpd` USE flag pulls in `mpc`.
+A pinned snapshot ebuild (`~amd64`) and a live `-9999` ebuild are provided by the [reedman-overlay](https://github.com/Reedman27/reedman-overlay) repository. Its optional `mpd` USE flag pulls in `mpc`.
 
 ```sh
-sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo eselect repository add reedman git https://github.com/Reedman27/reedman-overlay.git
 sudo emaint sync -r reedman
-echo "x11-plugins/wmmedia **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
+echo "x11-plugins/wmmedia ~amd64" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 sudo emerge --ask x11-plugins/wmmedia
 ```
+
+For the live version, use `**` instead of `~amd64`.
 
 For MPD support:
 
@@ -148,7 +150,7 @@ For MPD support:
 echo "x11-plugins/wmmedia mpd" | sudo tee -a /etc/portage/package.use/dockapps
 ```
 
-See the [collection README](../README.md#gentoo-overlay) for the complete overlay setup.
+See the [collection README](../readme.md#gentoo) for the complete overlay setup.
 
 ## Window Maker setup
 

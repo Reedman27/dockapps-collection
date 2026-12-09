@@ -1,6 +1,19 @@
 # dockapps-collection
 
-Small, themeable dockapps for [Window Maker](https://www.windowmaker.org/), written in plain C with Xlib. No toolkit, no background daemon.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Language: C](https://img.shields.io/badge/language-C%20%2F%20Xlib-555555)
+![Window Maker](https://img.shields.io/badge/for-Window%20Maker-6E4A7E)
+
+**dockapps-collection is a set of small, themeable dockapps for
+[Window Maker](https://www.windowmaker.org/).** They're written in plain C with
+Xlib: no toolkit, no background daemon. Drop them in your dock and they just sit
+there looking retro and doing their job.
+
+| | |
+|---|---|
+| **Use it** | [Build and install](#build-and-install), then [add it to the dock](#add-it-to-the-window-maker-dock) |
+| **Install it** | Gentoo ebuilds in [reedman-overlay](https://github.com/Reedman27/reedman-overlay) · see [Gentoo](#gentoo) |
+| **The apps** | [wmvol](wmvol/README.md) · [wmmedia](wmmedia/README.md) · [wmbat](wmbat/README.md) |
 
 | | |
 |---|---|
@@ -10,8 +23,7 @@ Small, themeable dockapps for [Window Maker](https://www.windowmaker.org/), writ
 
 All three use the same 64×64 LCD-style tile. The window is shaped, so your dock texture shows through around the panels.
 
-> [!IMPORTANT]
-> **AI-written software.** All the apps were written by Claude (Anthropic) from human requirements and feedback, including the C source, tests, docs and man pages. They have automated tests and some real-world testing, but no complete independent human code review. Each app's README lists what has and hasn't been tested. Reviews and bug reports are welcome.
+---
 
 ## The apps
 
@@ -90,17 +102,60 @@ dockapps-collection/
 
 Each app is self-contained, so you can copy, build and package it separately.
 
-## Reporting issues
+---
 
-Bug reports, compatibility reports, reviews and pull requests are welcome. Please include:
+## Development & AI Assistance
+
+dockapps-collection was developed with substantial assistance from Anthropic's Claude AI
+models. All the apps were written by Claude from human requirements and
+feedback, including the C source, tests, docs and man pages. They have automated
+tests and some real-world testing, but no complete independent human code
+review. Each app's README lists what has and hasn't been tested.
+
+These models assisted with software architecture, implementation, debugging,
+code reviews, testing, documentation, and ongoing development.
+
+The project is maintained by Reedman27, who directs development, makes project
+decisions, reviews changes, and tests the results.
+
+AI-assisted development is an important part of the project's workflow, with
+changes subject to testing and review.
+
+*dockapps-collection is an independent project. It is not affiliated with, sponsored by,
+or endorsed by Anthropic.*
+
+---
+
+## Contributing
+
+Bug reports, compatibility reports, reviews and pull requests are welcome.
+Please include:
 
 - Distro and version, and your Window Maker version
 - The app and its version
-- Versions of the runtime pieces involved (`wpctl`, PipeWire, WirePlumber, `playerctl`, or MPD and `mpc`)
+- Versions of the runtime pieces involved (`wpctl`, PipeWire, WirePlumber,
+  `playerctl`, or MPD and `mpc`)
 - Steps to reproduce and any terminal output
 
-Reports from real desktops, other themes, multi-monitor setups and non-Linux systems are especially useful. Packages for other distros (XBPS, AUR, Nix, Debian, RPM) are welcome too.
+Reports from real desktops, other themes, multi-monitor setups and non-Linux
+systems are especially useful. Packages for other distros (XBPS, AUR, Nix,
+Debian, RPM) are welcome too.
 
-## License
+## Bugs and support
 
-MIT. Each app also carries its own license file so it can be distributed alone.
+- **Found a bug or have an idea?** [Open an issue](https://github.com/Reedman27/dockapps-collection/issues).
+- dockapps-collection is a personal project maintained in spare time. Help is best-effort
+  and there's no support SLA.
+
+## Project status
+
+The apps are actively maintained. Each one has unit and Xvfb integration
+tests, but passing them doesn't guarantee that every audio setup, player, theme,
+display layout or OS works. wmbat has only been tested with simulated
+batteries.
+
+## License and credits
+
+dockapps-collection is released under the [MIT License](LICENSE). © 2026
+Reedman27. Each app also carries its own license file so it can be distributed
+alone.

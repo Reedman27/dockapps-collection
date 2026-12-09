@@ -55,21 +55,25 @@ Use `doas` instead of `sudo` if that's what you have.
 
 ## Gentoo
 
-The ebuilds are in a separate overlay, [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay). They are live (`-9999`) ebuilds that build from this repository.
+The ebuilds are in a separate overlay, [reedman-overlay](https://github.com/Reedman27/reedman-overlay). It has pinned snapshot ebuilds (keyworded `~amd64`) and live `-9999` ebuilds that build from the latest commit of this repository.
 
 ```sh
 sudo emerge --ask --noreplace app-eselect/eselect-repository dev-vcs/git
-sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo eselect repository add reedman git https://github.com/Reedman27/reedman-overlay.git
 sudo emaint sync -r reedman
 
-echo "x11-plugins/wmvol **"   | sudo tee -a /etc/portage/package.accept_keywords/dockapps
-echo "x11-plugins/wmmedia **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
+echo "x11-plugins/wmvol ~amd64"   | sudo tee -a /etc/portage/package.accept_keywords/dockapps
+echo "x11-plugins/wmmedia ~amd64" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 sudo emerge --ask x11-plugins/wmvol x11-plugins/wmmedia
 ```
 
+Want the live versions instead? Use `**` in place of `~amd64` in the keyword lines.
+
 For MPD support in wmmedia: `echo "x11-plugins/wmmedia mpd" | sudo tee -a /etc/portage/package.use/dockapps`
 
-To pick up new commits: `sudo emaint sync -r reedman && sudo emerge --ask @live-rebuild`
+wmbat isn't in the overlay yet; build it with `make` (see [Build and install](#build-and-install)).
+
+Live versions only, to pick up new commits: `sudo emaint sync -r reedman && sudo emerge --ask @live-rebuild`
 
 ## Add it to the Window Maker dock
 

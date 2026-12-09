@@ -92,7 +92,7 @@ sudo emerge --ask media-video/pipewire media-video/wireplumber \
     media-libs/libpulse media-sound/pavucontrol
 ```
 
-If your Portage tree uses `sys-devel/make` rather than `dev-build/make`, use the package name available in your tree. You can also install wmvol through the [reedman overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay); see the [collection README](../README.md#gentoo-overlay).
+If your Portage tree uses `sys-devel/make` rather than `dev-build/make`, use the package name available in your tree. You can also install wmvol through the [reedman overlay](https://github.com/Reedman27/reedman-overlay); see the [collection README](../readme.md#gentoo).
 </details>
 
 <details>
@@ -137,16 +137,18 @@ For uninstalling, use the same `PREFIX` that was used during installation. `DEST
 
 ### Gentoo
 
-A live ebuild is provided by the [reedman-overlay](https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay) repository:
+A pinned snapshot ebuild (`~amd64`) and a live `-9999` ebuild are provided by the [reedman-overlay](https://github.com/Reedman27/reedman-overlay) repository:
 
 ```sh
-sudo eselect repository add reedman git https://serverhat.tail973a97.ts.net:8443/Reedman27/reedman-overlay.git
+sudo eselect repository add reedman git https://github.com/Reedman27/reedman-overlay.git
 sudo emaint sync -r reedman
-echo "x11-plugins/wmvol **" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
+echo "x11-plugins/wmvol ~amd64" | sudo tee -a /etc/portage/package.accept_keywords/dockapps
 sudo emerge --ask x11-plugins/wmvol
 ```
 
-For the complete overlay setup, including wmmedia, see the [collection README](../README.md#gentoo-overlay).
+For the live version, use `**` instead of `~amd64`.
+
+For the complete overlay setup, including wmmedia, see the [collection README](../readme.md#gentoo).
 
 ## Window Maker setup
 

@@ -111,7 +111,7 @@ Each app is self-contained, so you can copy, build and package it separately.
 ## Development & AI Assistance
 
 dockapps-collection was developed with substantial assistance from Anthropic's Claude AI
-models. All the apps were written by Claude from human requirements and
+models, Claude Opus and Claude Sonnet 5.5. All the apps were written by Claude from human requirements and
 feedback, including the C source, tests, docs and man pages. They have automated
 tests and some real-world testing, but no complete independent human code
 review. Each app's README lists what has and hasn't been tested.

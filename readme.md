@@ -1,6 +1,6 @@
 # dockapps-collection
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GPL v2](https://img.shields.io/badge/license-GPLv2-blue.svg)](LICENSE)
 ![Language: C](https://img.shields.io/badge/language-C%20%2F%20Xlib-555555)
 ![Window Maker](https://img.shields.io/badge/for-Window%20Maker-6E4A7E)
 
@@ -56,7 +56,7 @@ Click the keys for previous, play/pause and next, click or drag the bar to seek,
 
 <img src="wmbat/docs/states.png" alt="wmbat states: full, charging, discharging, low, critical, two batteries, no battery, no data" width="560">
 
-Purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext. It's been checked on one real laptop in one state (full, on AC); charging, discharging and the low levels have only been tested with simulated batteries so far (see [its README](wmbat/README.md#testing)).
+Purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext, and it's been tested on real laptop hardware in every state: full, charging, discharging, low and critical (see [its README](wmbat/README.md#testing)).
 
 ## Build and install
 
@@ -174,11 +174,13 @@ Debian, RPM) are welcome too.
 
 The apps are actively maintained. Each one has unit and Xvfb integration
 tests, but passing them doesn't guarantee that every audio setup, player, theme,
-display layout or OS works. wmbat has been checked on real laptop hardware in
-one state only (full, on AC); everything else is covered by simulated batteries.
+display layout or OS works. All three have been tested on real hardware by the
+maintainer.
 
 ## License and credits
 
-dockapps-collection is released under the [MIT License](LICENSE). © 2026
-Reedman27. Each app also carries its own license file so it can be distributed
-alone.
+dockapps-collection is released under the [GNU General Public License,
+version 2](LICENSE) (GPL-2.0-only). © 2026 Reedman27. You're free to use, change
+and share it, but anything you distribute that's built from this code has to
+stay open source under the same license. Each app also carries its own license
+file so it can be distributed alone.

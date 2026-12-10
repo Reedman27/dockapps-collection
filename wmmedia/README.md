@@ -275,6 +275,6 @@ Please include your distribution, Window Maker version, player and version, `pla
 
 ## License
 
-[MIT](LICENSE). Portions of the tile shaping, pixel font, and LCD style are derived from wmvol, which is also MIT-licensed.
+[GNU GPL version 2](LICENSE) (GPL-2.0-only). Portions of the tile shaping, pixel font, and LCD style are derived from wmvol, which is also GPL-2.0-licensed.
 
 The original Objective-C implementation (v2.0.0) is preserved in [`objc/`](objc/) for reference.

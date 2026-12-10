@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * wmvol - Window Maker dockapp: PipeWire volume + device switcher
  *
@@ -10,7 +10,7 @@
  * (pipewire-pulse) with a slow polling fallback.  All subprocesses are
  * non-blocking, the UI never waits on audio.
  *
- * Deps: libX11, libXext, libXft.   License: MIT
+ * Deps: libX11, libXext, libXft.   License: GPL-2.0-only
  *
  * NOTE: this program was written by an AI (Claude, by Anthropic) at the request
  * of a human maintainer. See the "Made with AI" section of README.md.

@@ -15,13 +15,20 @@ there looking retro and doing their job.
 | **Install it** | Gentoo ebuilds in [reedman-overlay](https://github.com/Reedman27/reedman-overlay) · see [Gentoo](#gentoo) |
 | **The apps** | [wmvol](wmvol/README.md) · [wmmedia](wmmedia/README.md) · [wmbat](wmbat/README.md) |
 
-| | |
-|---|---|
-| <img src="wmvol/docs/screenshot.png" alt="wmvol" width="200"> | <img src="wmmedia/docs/screenshot.png" alt="wmmedia" width="200"> | <img src="wmbat/docs/tile-8x.png" alt="wmbat" width="200"> |
-|---|---|---|
-| **wmvol**: PipeWire volume and device mixer | **wmmedia**: media player controls | **wmbat**: battery level |
+<table>
+<tr>
+<td align="center"><a href="wmvol/README.md"><img src="wmvol/docs/tile-8x.png" alt="wmvol tile: 35 % output volume, mic at 35" width="192"></a></td>
+<td align="center"><a href="wmmedia/README.md"><img src="wmmedia/docs/tile-8x.png" alt="wmmedia tile: playing, 1:24, track and artist ticker, transport keys" width="192"></a></td>
+<td align="center"><a href="wmbat/README.md"><img src="wmbat/docs/tile-8x.png" alt="wmbat tile: 55 %, charging, on AC" width="192"></a></td>
+</tr>
+<tr>
+<td align="center"><b>wmvol</b> 1.0.1<br><sub>PipeWire volume and device mixer</sub></td>
+<td align="center"><b>wmmedia</b> 2.1.0<br><sub>media player controls</sub></td>
+<td align="center"><b>wmbat</b> 1.1.0<br><sub>battery level</sub></td>
+</tr>
+</table>
 
-All three use the same 64×64 LCD-style tile. The window is shaped, so your dock texture shows through around the panels.
+<sub>Pixel-exact tiles at 8×. All three use the same 64×64 LCD-style tile and one palette (teal `#20b2aa`, amber `#ffb52e`, red `#ff4a3a`). The window is shaped, so your dock texture shows through around the panels.</sub>
 
 ---
 
@@ -33,11 +40,23 @@ All three use the same 64×64 LCD-style tile. The window is shaped, so your dock
 | [**wmmedia**](wmmedia/README.md) | Previous, play/pause, next, track info, time, seeking, volume | `playerctl` (MPRIS) or `mpc` (MPD) | POSIX; tested on Linux |
 | [**wmbat**](wmbat/README.md) | Battery percentage, charging state, colour by level | the kernel's `/sys/class/power_supply` (no extra programs) | Linux |
 
-**wmvol controls:** scroll for volume, middle-click to mute, right-click to cycle output devices, Ctrl + right-click for the full mixer.
+### wmvol
 
-**wmmedia controls:** click the keys for previous, play/pause and next, click or drag the bar to seek, scroll for volume, middle-click to stop. It works with Spotify, mpv, VLC and browsers through `playerctl`, or with MPD through `mpc`.
+<img src="wmvol/docs/screenshot.png" alt="wmvol docked in Window Maker with the popup mixer open" width="520">
 
-**wmbat:** purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext, and it has been tested with simulated batteries only, not real laptop hardware (see its README).
+Scroll for volume, middle-click to mute, right-click to cycle output devices, Ctrl + right-click for the popup mixer (output and input sliders, device picker, a shortcut to your full mixer).
+
+### wmmedia
+
+<img src="wmmedia/docs/states.png" alt="wmmedia states: playing, paused, stopped, no player" width="320">
+
+Click the keys for previous, play/pause and next, click or drag the bar to seek, scroll for volume, middle-click to stop. It works with Spotify, mpv, VLC and browsers through `playerctl`, or with MPD through `mpc`. Teal while playing, an amber bar when paused, amber `NO PLR` when no player is running.
+
+### wmbat
+
+<img src="wmbat/docs/states.png" alt="wmbat states: full, charging, discharging, low, critical, two batteries, no battery, no data" width="560">
+
+Purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red at 0-19 %; an amber `--` means there is no battery or it cannot be read. It needs only libX11 and libXext. It's been checked on one real laptop in one state (full, on AC); charging, discharging and the low levels have only been tested with simulated batteries so far (see [its README](wmbat/README.md#testing)).
 
 ## Build and install
 
@@ -155,8 +174,8 @@ Debian, RPM) are welcome too.
 
 The apps are actively maintained. Each one has unit and Xvfb integration
 tests, but passing them doesn't guarantee that every audio setup, player, theme,
-display layout or OS works. wmbat has only been tested with simulated
-batteries.
+display layout or OS works. wmbat has been checked on real laptop hardware in
+one state only (full, on AC); everything else is covered by simulated batteries.
 
 ## License and credits
 

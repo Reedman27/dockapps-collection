@@ -5,7 +5,7 @@ A battery monitor dockapp for [Window Maker](https://www.windowmaker.org/), in t
 <p align="center"><img src="docs/states.png" alt="wmbat in all its states" width="560"></p>
 
 > [!IMPORTANT]
-> **AI-written software.** wmbat was written by Claude (Anthropic) from human requirements and feedback, like the rest of this collection. It has automated tests with *simulated* batteries and was run in a real Window Maker. On real laptop hardware it has only been checked in **one** state (full, on AC; see [Testing](#testing)), and it has had no independent human code review.
+> **AI-written software.** wmbat was written by Claude (Anthropic) from human requirements and feedback, like the rest of this collection. It has automated tests with simulated batteries, was run in a real Window Maker, and has been tested by the maintainer on real laptop hardware in all its states (see [Testing](#testing)). It has had no independent human code review.
 
 ## What it shows
 
@@ -106,13 +106,14 @@ What the tests cover, and what they are:
 - **Unit tests** (`tests/parse_test.c`): the colour thresholds for every value 0-100, number and state parsing, multi-battery maths, and scans of fake `power_supply` trees: differently named batteries, two batteries, peripherals, empty bays, no battery, invalid and unreadable data, and random-content fuzzing.
 - **Integration test** (`tests/run.sh`): renders the real binary at 100, 40, 39, 20, 19 and 0 % and checks the pixel colours, the no-data states, command-line errors, then runs a live process and checks updates, battery removal and return, stderr quietness, descriptor count, idle CPU and clean shutdown.
 - Also done by hand: docking next to wmvol and wmmedia in a real Window Maker 0.96.0 under Xvfb, valgrind (no leaks, no open descriptors at exit), and permission-denied reads as an unprivileged user.
-- **Real hardware, one state (2026-12-04):** a Lenovo IdeaPad Slim 3 15AMN8 on Fedora 45 (GCC 16.2.1). Its real `/sys/class/power_supply` has `BAT0` (Li-poly), a `Mains` adapter and a `USB` (UCSI USB-C) supply. With the battery full and the adapter plugged in, `wmbat -w -D PREFIX` showed 100 %, `FULL`, `=`, `AC`, all in the normal-level colour (blue in that version, 1.0.0; teal since 1.1.0), with nothing on stderr: the battery was found by `type`, the USB-C entry was not counted as a battery, and the AC flag was set. Charging, discharging and the amber/red levels have **not** been seen on real hardware yet. To check one, unplug the adapter and run `./wmbat -w` for a while.
+- **Real hardware, all states (2026-12):** the maintainer has tested wmbat on real laptop hardware: full, charging, discharging, and the amber and red levels.
+- **Real hardware, first check (2026-12-04):** a Lenovo IdeaPad Slim 3 15AMN8 on Fedora 45 (GCC 16.2.1). Its real `/sys/class/power_supply` has `BAT0` (Li-poly), a `Mains` adapter and a `USB` (UCSI USB-C) supply. With the battery full and the adapter plugged in, `wmbat -w -D PREFIX` showed 100 %, `FULL`, `=`, `AC`, all in the normal-level colour (blue in that version, 1.0.0; teal since 1.1.0), with nothing on stderr: the battery was found by `type`, the USB-C entry was not counted as a battery, and the AC flag was set.
 
-**All batteries in these tests are simulated**: fake directory trees that follow the kernel's documented file layout. They prove the logic and the rendering. They do **not** prove that your laptop's driver reports what the tree assumes. When the tests were written, the only real `/sys/class/power_supply` available was an empty one (a battery-less container); one laptop has been checked since, in one state (above). Please report anything odd on real hardware, ideally with the output of `grep -r . /sys/class/power_supply/BAT*/` (any battery name).
+**The batteries in the automated tests are simulated**: fake directory trees that follow the kernel's documented file layout. They prove the logic and the rendering. On their own they don't prove that every laptop's driver reports what the tree assumes. When the tests were written, the only real `/sys/class/power_supply` available was an empty one (a battery-less container); the maintainer has since tested wmbat on real laptop hardware. Please report anything odd on real hardware, ideally with the output of `grep -r . /sys/class/power_supply/BAT*/` (any battery name).
 
 ## Known limitations
 
-- Checked on real battery hardware in one state only (full, on AC, one laptop). Charging, discharging and low levels are untested on real hardware.
+- Other laptops' drivers may report battery data differently from the ones tested; please report anything odd.
 - With batteries that don't all report energy or charge, the percentage is a plain average that ignores their sizes.
 - If one of several batteries is unreadable, no total is shown.
 - Plug/unplug changes appear within one read interval (5 s by default), not instantly. A netlink uevent listener could fix that.
@@ -138,4 +139,4 @@ Not implemented, so not promised: a netlink uevent listener for instant plug eve
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The Window Maker plumbing and the visual design follow wmvol and wmmedia.
+GNU GPL version 2 (GPL-2.0-only), see [LICENSE](LICENSE). The Window Maker plumbing and the visual design follow wmvol and wmmedia.

@@ -278,4 +278,4 @@ Please report bugs, compatibility issues, and packaging work through the [GitHub
 
 ## License
 
-[MIT](LICENSE).
+[GNU GPL version 2](LICENSE) (GPL-2.0-only).

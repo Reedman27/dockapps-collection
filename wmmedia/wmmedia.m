@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * wmmedia - Window Maker dockapp: media player controls
  *
@@ -30,7 +30,7 @@
  * extrapolated locally, so the time and bar move smoothly.
  *
  * Window Maker plumbing (withdrawn state, icon window, XShape cut-out, 3x5
- * pixel font, LCD look) follows wmvol, MIT, see LICENSE.
+ * pixel font, LCD look) follows wmvol, GPL-2.0, see LICENSE.
  */
 #define _POSIX_C_SOURCE 200809L
 #include <X11/Xlib.h>

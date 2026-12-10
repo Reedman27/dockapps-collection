@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * wmbat - Window Maker dockapp: battery monitor
  *
@@ -23,7 +23,7 @@
  * between reads.
  *
  * Window Maker plumbing (withdrawn state, icon window, XShape cut-out, 3x5
- * pixel font, LCD look) follows wmvol and wmmedia, MIT, see LICENSE.
+ * pixel font, LCD look) follows wmvol and wmmedia, GPL-2.0, see LICENSE.
  */
 #define _POSIX_C_SOURCE 200809L
 #include <X11/Xlib.h>

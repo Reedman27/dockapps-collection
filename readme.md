@@ -1,5 +1,7 @@
 # dockapps-collection
 
+> **If you are reading this on Forgejo, you cannot commit or do anything here, as these repositories are mirrors. Go to [https://github.com/Reedman27/dockapps-collection](https://github.com/Reedman27/dockapps-collection) instead.**
+
 [![License: GPL v2](https://img.shields.io/badge/license-GPLv2-blue.svg)](LICENSE)
 ![Language: C](https://img.shields.io/badge/language-C%20%2F%20Xlib-555555)
 ![Window Maker](https://img.shields.io/badge/for-Window%20Maker-6E4A7E)

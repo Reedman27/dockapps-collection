@@ -4,11 +4,16 @@
 set -u
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
+for tool in xvfb-run python3; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "cannot run the integration test: $tool is not installed" >&2; exit 1; }
+done
 if [ -z "${WMVOL_TEST_INNER:-}" ]; then
     WMVOL_TEST_INNER=1 exec xvfb-run -a -s "-screen 0 1280x800x24" sh "$0"
 fi
-T=$(mktemp -d); trap 'kill $PID 2>/dev/null; rm -rf "$T"' EXIT
+T=$(mktemp -d); PID=
+trap '[ -n "$PID" ] && kill $PID 2>/dev/null; rm -rf "$T"' EXIT
 mkdir "$T/bin"; cp tests/fake-wpctl "$T/bin/wpctl"; cp tests/fake-pactl "$T/bin/pactl"
+chmod +x "$T"/bin/*          # the fakes are not executable in git
 export PATH="$T/bin:$PATH" FAKE_WPCTL_STATE="$T/state.json" FAKE_WPCTL_LOG="$T/log" FAKE_DIR="$T"
 cc -O2 -o "$T/xinput" tests/xinput.c -lX11 -lXtst || exit 1
 X="$T/xinput"; fails=0

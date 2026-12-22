@@ -5,12 +5,16 @@
 # Needs: xvfb-run, xdotool, ImageMagick (import/compare; those checks are skipped without it).
 set -u
 cd "$(dirname "$0")/.."
+for tool in xvfb-run xdotool; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "cannot run the integration test: $tool is not installed" >&2; exit 1; }
+done
 if [ -z "${WMMEDIA_TEST_INNER:-}" ]; then
     WMMEDIA_TEST_INNER=1 exec xvfb-run -a -s "-screen 0 1280x800x24" sh "$0"
 fi
 T=$(mktemp -d); PID=
 trap '[ -n "$PID" ] && kill $PID 2>/dev/null; rm -rf "$T"' EXIT
 mkdir "$T/bin"; cp tests/fake-playerctl "$T/bin/playerctl"; cp tests/fake-mpc "$T/bin/mpc"
+chmod +x "$T"/bin/*          # the fakes are not executable in git
 export FAKE_STATE="$T/state" FAKE_LOG="$T/log"
 FULLPATH="$T/bin:$PATH"
 fails=0

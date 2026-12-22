@@ -3,7 +3,8 @@
 # Used to check that wmvol starts helpers with default signal handling and that
 # they die together with wmvol.
 [ "$1" = subscribe ] || exit 0
-mask=$(awk '/^SigIgn/ { print $2 }' /proc/self/status)
+# Read by the shell itself: with awk, /proc/self would be awk, and GNU awk ignores SIGPIPE.
+while read -r key value; do [ "$key" = SigIgn: ] && mask=$value; done < /proc/self/status
 if [ $(( 0x$mask & 0x1000 )) -ne 0 ]; then echo "SIGPIPE=ignored"; else echo "SIGPIPE=default"; fi > "$FAKE_DIR/pactl-sigpipe"
 echo $$ > "$FAKE_DIR/pactl-pid"
 exec sleep 600

@@ -15,7 +15,7 @@ there looking retro and doing their job.
 |---|---|
 | **Use it** | [Build and install](#build-and-install), then [add it to the dock](#add-it-to-the-window-maker-dock) |
 | **Install it** | Gentoo ebuilds in [reedman-overlay](https://github.com/Reedman27/reedman-overlay) · see [Gentoo](#gentoo) |
-| **The apps** | [wmvol](wmvol/README.md) · [wmmedia](wmmedia/README.md) · [wmbat](wmbat/README.md) |
+| **The apps** | [wmvol](wmvol/README.md) · [wmmedia](wmmedia/README.md) · [wmbat](wmbat/README.md) · [wmsystemtray](wmsystemtray/README.md) |
 
 <table>
 <tr>
@@ -32,6 +32,8 @@ there looking retro and doing their job.
 
 <sub>Pixel-exact tiles at 8×. All three use the same 64×64 LCD-style tile and one palette (teal `#20b2aa`, amber `#ffb52e`, red `#ff4a3a`). The window is shaped, so your dock texture shows through around the panels.</sub>
 
+The collection also includes **wmsystemtray**, a fork of Brad Jorsch's system tray dockapp with StatusNotifierItem support added. It keeps upstream's look and licence (GPL-2.0-or-later); see [its README](wmsystemtray/README.md).
+
 ---
 
 ## The apps
@@ -41,6 +43,7 @@ there looking retro and doing their job.
 | [**wmvol**](wmvol/README.md) | Output and input volume, mute, default-device selection, popup mixer | PipeWire, WirePlumber (`wpctl`) | Linux |
 | [**wmmedia**](wmmedia/README.md) | Previous, play/pause, next, track info, time, seeking, volume | `playerctl` (MPRIS) or `mpc` (MPD) | POSIX; tested on Linux |
 | [**wmbat**](wmbat/README.md) | Battery percentage, charging state, colour by level | the kernel's `/sys/class/power_supply` (no extra programs) | Linux |
+| [**wmsystemtray**](wmsystemtray/README.md) | System tray: XEmbed icons and StatusNotifierItem (D-Bus) icons with their menus | a session D-Bus for SNI icons | X11; tested under Xvfb only |
 
 ### wmvol
 
@@ -62,7 +65,7 @@ Purely informational, no mouse controls. Teal at 40-100 %, amber at 20-39 %, red
 
 ## Build and install
 
-Each app builds on its own. Install its dependencies first (the per-app README has the package names for each distro), then:
+Each app builds on its own. Install its dependencies first (the per-app README has the package names for each distro), then (wmsystemtray uses autotools instead: `./bootstrap && ./configure && make`, see its README):
 
 ```sh
 git clone https://github.com/Reedman27/dockapps-collection.git
@@ -110,6 +113,7 @@ Or add the command to `~/GNUstep/Library/WindowMaker/autostart` instead. Use one
 cd wmvol && make test && make asan
 cd ../wmmedia && make test && make asan
 cd ../wmbat && make test && make asan
+cd ../wmsystemtray && tests/run-tests.sh   # after building it
 ```
 
 The suites include unit tests and Xvfb-based integration tests, and the dependencies differ per app (see each README). Passing them doesn't guarantee that every audio setup, player, theme, display layout or OS works.
@@ -122,7 +126,8 @@ dockapps-collection/
 ├── LICENSE
 ├── wmvol/        README, Makefile, wmvol.c, man page, docs/, tests/
 ├── wmmedia/      README, Makefile, wmmedia.c, man page, docs/, tests/, objc/ (original Objective-C version)
-└── wmbat/        README, Makefile, wmbat.c, man page, docs/, tests/
+├── wmbat/        README, Makefile, wmbat.c, man page, docs/, tests/
+└── wmsystemtray/ README, autotools build, C sources, man page, tests/ (fork of Brad Jorsch's wmsystemtray)
 ```
 
 Each app is self-contained, so you can copy, build and package it separately.
@@ -133,7 +138,8 @@ Each app is self-contained, so you can copy, build and package it separately.
 
 dockapps-collection was developed with substantial assistance from Anthropic's Claude AI
 models, Claude Opus (including Opus 5.6) and Claude Sonnet 5.5. All the apps were written by Claude
-from human requirements and feedback, including the C source, tests, docs and man pages. They have automated
+from human requirements and feedback, including the C source, tests, docs and man pages, except
+wmsystemtray, whose original code is Brad Jorsch's; Claude wrote its fork changes. They have automated
 tests and some real-world testing, but no complete independent human code
 review. Each app's README lists what has and hasn't been tested.
 
@@ -186,3 +192,7 @@ version 2](LICENSE) (GPL-2.0-only). © 2026 Reedman27. You're free to use, chang
 and share it, but anything you distribute that's built from this code has to
 stay open source under the same license. Each app also carries its own license
 file so it can be distributed alone.
+
+wmsystemtray is the exception: it is GPL-2.0-or-later, as upstream is
+([wmsystemtray/COPYING](wmsystemtray/COPYING)), © 2009-2010 Brad Jorsch, fork
+changes © 2026 Reedman27.
